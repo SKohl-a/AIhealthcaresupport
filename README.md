@@ -13,14 +13,16 @@ npm run build && npm start   # production build
 
 Deploys to Vercel with no extra configuration — add the environment variables from `.env.example` in the project settings.
 
-## Before launch — replace placeholders
+## Before launch — replace sample content
+
+The company name, contact details, address, founder bio, and legal details are **fictional sample content** ("Northvale Health") so the site can be previewed. Replace them before launch.
 
 | What | Where |
 | --- | --- |
 | Company name, legal name, email, governing state, legal effective date | `src/content/site.ts` |
-| Production URL | `NEXT_PUBLIC_SITE_URL` env var (or `src/content/site.ts`) |
-| Company details + founder bio (visible dashed placeholder boxes) | `src/app/about/page.tsx` — search for `<Placeholder` |
-| Privacy Policy & Terms of Service `[bracketed]` items | `src/app/privacy/page.tsx`, `src/app/terms/page.tsx` — drafts; review before publishing |
+| Production URL | `NEXT_PUBLIC_SITE_URL` env var (falls back to the Vercel production URL, then `src/content/site.ts`) |
+| Company story + founder name and bio | `src/app/about/page.tsx` |
+| Privacy Policy (mailing address, retention, analytics) & Terms of Service | `src/app/privacy/page.tsx`, `src/app/terms/page.tsx` — drafts; have them reviewed before publishing |
 | Logo mark | `src/components/layout/logo.tsx`, `src/app/icon.svg`, `src/app/opengraph-image.tsx` |
 | Contact form delivery | env vars — see below |
 

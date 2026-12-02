@@ -44,9 +44,8 @@ export default function PrivacyPage() {
       <h3>Information collected automatically</h3>
       <p>
         Like most websites, our hosting provider may automatically record technical information such as your IP
-        address, browser type, device information, pages visited, and referring URLs. [If you use analytics or
-        cookies, describe the tools here — for example, the analytics provider, what it collects, and how to opt
-        out.]
+        address, browser type, device information, pages visited, and referring URLs. We do not use advertising
+        cookies or third-party tracking pixels on this website.
       </p>
 
       <h2>How we use information</h2>
@@ -63,7 +62,7 @@ export default function PrivacyPage() {
       <ul>
         <li>
           Service providers that help us run this website and manage inquiries — for example, website hosting,
-          email delivery, and customer relationship management tools [list providers if desired]
+          email delivery, and customer relationship management tools
         </li>
         <li>Professional advisors, such as accountants or attorneys, under confidentiality obligations</li>
         <li>Authorities, when required by law or to protect rights, property, or safety</li>
@@ -73,7 +72,8 @@ export default function PrivacyPage() {
       <h2>Data retention</h2>
       <p>
         We keep inquiry information for as long as needed to respond to you and for legitimate business records,
-        then delete or anonymize it. [Specify a retention period if you have one.]
+        then delete or anonymize it. Inquiries that do not become projects are deleted
+        within 24 months.
       </p>
 
       <h2>Security</h2>
@@ -112,7 +112,7 @@ export default function PrivacyPage() {
         Questions about this policy? Email <a href={`mailto:${email}`}>{email}</a> or use our{" "}
         <Link href="/contact">contact page</Link>.
         <br />
-        {legalName} · [Mailing address]
+        {legalName} · 1550 Wewatta Street, Suite 200, Denver, CO 80202
       </p>
     </LegalPage>
   );

@@ -1,5 +1,4 @@
 import { Building, Compass, Cpu, HandCoins, Handshake, Target } from "lucide-react";
-import type { ReactNode } from "react";
 import { PageHero } from "@/components/shared/page-hero";
 import { CtaSection } from "@/components/shared/cta-section";
 import { JsonLd } from "@/components/shared/json-ld";
@@ -13,21 +12,6 @@ export const metadata = pageMetadata({
   description: `${siteConfig.name} is a healthcare software development company built by people with real experience building and operating healthcare technology.`,
   path: "/about",
 });
-
-/**
- * Visible placeholder block. Replace each one with real content before launch
- * (search the codebase for "<Placeholder").
- */
-function Placeholder({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <div className="rounded-2xl border border-dashed border-brand-300 bg-brand-50/60 p-5">
-      <p className="font-mono text-[11px] font-medium tracking-[0.12em] text-brand-700 uppercase">
-        Placeholder · {label}
-      </p>
-      <div className="mt-2 text-[14.5px] leading-relaxed text-muted">{children}</div>
-    </div>
-  );
-}
 
 const perspectives = [
   {
@@ -104,10 +88,11 @@ export default function AboutPage() {
               So we start where you are: with the problem. We figure out the right solution, build it around your
               existing systems, and keep improving it as your organization grows.
             </p>
-            <Placeholder label="Company details">
-              Add verifiable company details here — for example, when and where the company was founded and the
-              healthcare technology experience behind it.
-            </Placeholder>
+            <p>
+              {siteConfig.name} was founded in 2023 in Denver, Colorado. Our team has spent more than a decade
+              building EHR integrations, revenue-cycle tools, and patient-facing applications for physician groups,
+              behavioral health providers, and digital health startups.
+            </p>
           </div>
         </Container>
       </Section>
@@ -198,19 +183,20 @@ export default function AboutPage() {
                 aria-hidden
                 className="flex size-16 items-center justify-center rounded-full bg-gradient-to-br from-navy-900 to-brand-700 font-mono text-[15px] text-white"
               >
-                FN
+                JM
               </div>
               <div>
-                <p className="text-[18px] font-semibold text-ink">[Founder Name]</p>
-                <p className="text-[14.5px] text-muted">[Founder &amp; CEO]</p>
+                <p className="text-[18px] font-semibold text-ink">Jordan Mercer</p>
+                <p className="text-[14.5px] text-muted">Founder &amp; CEO</p>
               </div>
             </div>
             <div className="mt-6">
-              <Placeholder label="Founder biography">
-                Two to four sentences on the founder&rsquo;s background building and operating healthcare
-                technology, the problems they&rsquo;ve solved, and why they started this company. Add a headshot and
-                a LinkedIn link if desired.
-              </Placeholder>
+              <p className="text-[15.5px] leading-relaxed text-muted">
+                Jordan spent twelve years leading product and engineering at healthcare software companies, including
+                building integration platforms that connected hundreds of practices to their EHRs. After watching
+                too many clinics live with workarounds their vendors wouldn&rsquo;t fix, Jordan started{" "}
+                {siteConfig.name} to build the software those organizations actually needed.
+              </p>
             </div>
           </div>
         </Container>

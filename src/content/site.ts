@@ -7,17 +7,22 @@
  */
 export const siteConfig = {
   /** PLACEHOLDER — company / brand name */
-  name: "Acme Health",
+  name: "Northvale Health",
   /** PLACEHOLDER — registered legal entity, used in Privacy & Terms */
-  legalName: "Acme Health Software, LLC",
+  legalName: "Northvale Health Software, LLC",
   /** PLACEHOLDER — production URL (also settable via NEXT_PUBLIC_SITE_URL) */
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.example.com").replace(/\/$/, ""),
+  url: (
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : "https://www.northvalehealth.com")
+  ).replace(/\/$/, ""),
   /** PLACEHOLDER — public inbox shown on the Contact page */
-  email: "hello@example.com",
+  email: "hello@northvalehealth.com",
   /** PLACEHOLDER — governing-law state for the Terms of Service */
-  governingState: "[State]",
+  governingState: "Colorado",
   /** PLACEHOLDER — effective date for legal pages */
-  legalEffectiveDate: "[Month Day, Year]",
+  legalEffectiveDate: "December 1, 2026",
 
   tagline: "When healthcare software can't do what you need, we build what does.",
   description:
