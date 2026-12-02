@@ -1,0 +1,200 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/* Design tokens                                                       */
+/* ------------------------------------------------------------------ */
+@theme {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+
+  /* Navy — primary */
+  --color-navy-950: #0a1322;
+  --color-navy-900: #101c35;
+  --color-navy-800: #18264a;
+  --color-navy-700: #22335f;
+  --color-navy-600: #34466f;
+
+  /* Blue — secondary / interactive */
+  --color-brand-50: #eef3fe;
+  --color-brand-100: #dde7fc;
+  --color-brand-200: #bcd0f9;
+  --color-brand-300: #8fb0f3;
+  --color-brand-400: #5f8bec;
+  --color-brand-500: #4677e9;
+  --color-brand-600: #356ae6;
+  --color-brand-700: #2754c4;
+  --color-brand-800: #22459c;
+
+  /* Cyan — accent */
+  --color-accent-50: #ecf9fd;
+  --color-accent-100: #d4f2fa;
+  --color-accent-300: #8fdbf0;
+  --color-accent-400: #5cc8e8;
+  --color-accent-500: #36b3d9;
+  --color-accent-600: #1e93b8;
+
+  /* Neutrals */
+  --color-ink: #172033;
+  --color-muted: #626e80;
+  --color-subtle: #8a94a6;
+  --color-surface: #f5f7fa;
+  --color-line: #e3e8ef;
+  --color-line-strong: #d2d9e4;
+
+  /* Dark-surface text */
+  --color-on-dark: #e8edf6;
+  --color-on-dark-muted: #aeb8ca;
+
+  --radius-card: 1.25rem;
+
+  --shadow-card: 0 1px 2px rgb(16 28 53 / 0.04), 0 4px 16px -4px rgb(16 28 53 / 0.06);
+  --shadow-lift: 0 1px 2px rgb(16 28 53 / 0.05), 0 16px 40px -12px rgb(16 28 53 / 0.16);
+  --shadow-float: 0 2px 4px rgb(16 28 53 / 0.04), 0 24px 60px -16px rgb(16 28 53 / 0.22);
+
+  --animate-flow: flow 3.2s linear infinite;
+  --animate-fade-up: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-pulse-soft: pulse-soft 2.4s ease-in-out infinite;
+
+  @keyframes flow {
+    to {
+      stroke-dashoffset: -40;
+    }
+  }
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes pulse-soft {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.45;
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Base                                                                */
+/* ------------------------------------------------------------------ */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+
+  ::selection {
+    background: var(--color-brand-100);
+    color: var(--color-navy-900);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-600);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  [id] {
+    scroll-margin-top: 6rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Utilities                                                           */
+/* ------------------------------------------------------------------ */
+
+/* Faint engineering grid, faded at the edges */
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(16 28 53 / 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(16 28 53 / 0.055) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 30%, transparent 100%);
+}
+
+@utility bg-grid-dark {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 40%, #000 25%, transparent 100%);
+}
+
+@utility bg-dots {
+  background-image: radial-gradient(rgb(16 28 53 / 0.12) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+@utility text-balance {
+  text-wrap: balance;
+}
+
+@utility text-pretty {
+  text-wrap: pretty;
+}
+
+/* Hero load-in stagger */
+.stagger > * {
+  animation: var(--animate-fade-up);
+}
+.stagger > *:nth-child(2) {
+  animation-delay: 80ms;
+}
+.stagger > *:nth-child(3) {
+  animation-delay: 160ms;
+}
+.stagger > *:nth-child(4) {
+  animation-delay: 240ms;
+}
+.stagger > *:nth-child(5) {
+  animation-delay: 320ms;
+}
+
+/* Long-form legal copy */
+.prose-legal {
+  @apply text-[15.5px] leading-7 text-muted;
+}
+.prose-legal h2 {
+  @apply mt-12 mb-3 text-xl font-semibold tracking-tight text-ink;
+}
+.prose-legal h3 {
+  @apply mt-8 mb-2 text-base font-semibold text-ink;
+}
+.prose-legal p {
+  @apply mb-4;
+}
+.prose-legal ul {
+  @apply mb-4 list-disc space-y-1.5 pl-5 marker:text-brand-400;
+}
+.prose-legal a {
+  @apply font-medium text-brand-700 underline decoration-brand-200 underline-offset-4 hover:decoration-brand-600;
+}
+.prose-legal strong {
+  @apply font-semibold text-ink;
+}
