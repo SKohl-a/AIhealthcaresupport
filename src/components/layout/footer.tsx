@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { siteConfig } from "@/content/site";
+import { companyNav, siteConfig } from "@/content/site";
 import { services } from "@/content/services";
 import { Container } from "@/components/ui/section";
 import { Logo } from "./logo";
@@ -12,18 +12,14 @@ const columns = [
   },
   {
     title: "Company",
-    links: [
-      { label: "Solutions", href: "/solutions" },
-      { label: "Industries", href: "/industries" },
-      { label: "About", href: "/about" },
-      { label: "Contact", href: "/contact" },
-    ],
+    links: [...companyNav.map(({ label, href }) => ({ label, href })), { label: "Contact", href: "/contact" }],
   },
   {
     title: "Get started",
     links: [
       { label: "Discuss Your Project", href: "/contact" },
-      { label: "Get a Project Estimate", href: "/contact" },
+      { label: "Solutions", href: "/solutions" },
+      { label: "Industries", href: "/industries" },
       { label: "Engagement options", href: "/#pricing" },
     ],
   },

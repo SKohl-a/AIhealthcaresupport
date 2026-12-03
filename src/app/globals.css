@@ -198,3 +198,26 @@
 .prose-legal strong {
   @apply font-semibold text-ink;
 }
+
+/* Long-form article copy (blog posts) */
+.prose-article {
+  @apply text-[17.5px] leading-[1.8] text-muted;
+}
+.prose-article > * + * {
+  @apply mt-6;
+}
+.prose-article h2 {
+  @apply mt-12 text-[1.5rem] leading-snug font-semibold tracking-[-0.02em] text-ink;
+}
+.prose-article h2 + * {
+  @apply mt-3;
+}
+.prose-article ul {
+  @apply list-disc space-y-2 pl-6 marker:text-brand-400;
+}
+.prose-article ol {
+  @apply list-decimal space-y-2 pl-6 marker:font-mono marker:text-[14px] marker:text-brand-600;
+}
+.prose-article blockquote {
+  @apply my-10 border-l-2 border-brand-500 pl-6 text-[1.3rem] leading-snug font-medium tracking-[-0.01em] text-ink;
+}

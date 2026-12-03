@@ -22,11 +22,14 @@ The company name, contact details, address, founder bio, and legal details are *
 | Company name, legal name, email, governing state, legal effective date | `src/content/site.ts` |
 | Production URL | `NEXT_PUBLIC_SITE_URL` env var (falls back to the Vercel production URL, then `src/content/site.ts`) |
 | Company story + founder name and bio | `src/app/about/page.tsx` |
+| Sample blog posts, press facts, media-kit boilerplate | `src/content/blog.ts`, `src/content/company.ts`, `src/app/press/page.tsx` |
 | Privacy Policy (mailing address, retention, analytics) & Terms of Service | `src/app/privacy/page.tsx`, `src/app/terms/page.tsx` — drafts; have them reviewed before publishing |
 | Logo mark | `src/components/layout/logo.tsx`, `src/app/icon.svg`, `src/app/opengraph-image.tsx` |
 | Contact form delivery | env vars — see below |
 
-## Contact form
+## Forms
+
+Two forms share the delivery logic in `src/lib/deliver.ts`: the project inquiry form (`POST /api/contact`) and the Talent Network application (`POST /api/talent`, schema in `src/lib/talent-schema.ts`, webhook `type: "talent_application"`).
 
 `POST /api/contact` validates with the same Zod schema the form uses (`src/lib/contact-schema.ts`) and delivers via:
 
@@ -46,6 +49,9 @@ All copy lives in typed data files — pages render from them:
 - `src/content/solutions.ts` — the seven problem-focused solutions
 - `src/content/industries.ts` — the seven industries
 - `src/content/contact.ts` — form options and FAQs
+- `src/content/company.ts` — Doctrine, Talent Network, and Press copy
+- `src/content/blog.ts` — blog posts (posts in the "Announcements" category also appear on the Press page)
+- `src/content/site.ts` — navigation, including the Company dropdown (`companyNav`)
 
 ## SEO
 
@@ -58,13 +64,18 @@ All copy lives in typed data files — pages render from them:
 
 ```
 src/
-  app/                 routes (home, services, solutions, industries, about, contact, privacy, terms)
-    api/contact/       form handler
+  app/                 routes (home, services, solutions, industries, about, doctrine, talent-network,
+                       blog, press, contact, privacy, terms)
+    api/contact/       inquiry form handler
+    api/talent/        talent application handler
   components/
     home/              hero + illustrative ecosystem visual
     layout/            header, footer, logo
     shared/            page hero, CTA band, JSON-LD, legal layout
     contact/           inquiry form
+    talent/            Talent Network application form
+    forms/             shared form fields
+    blog/              post cards
     ui/                buttons, section primitives
   content/             all site copy
   lib/                 metadata, schema, validation helpers

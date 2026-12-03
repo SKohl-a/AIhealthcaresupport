@@ -29,13 +29,25 @@ export const siteConfig = {
     "Custom healthcare software development, EHR integrations, workflow automation, and AI solutions for medical practices and healthcare organizations.",
 } as const;
 
-export type NavItem = { label: string; href: string };
+export type NavLink = { label: string; href: string; description?: string };
+export type NavGroup = { label: string; children: NavLink[] };
+export type NavItem = NavLink | NavGroup;
+
+export const isNavGroup = (item: NavItem): item is NavGroup => "children" in item;
+
+export const companyNav: NavLink[] = [
+  { label: "About Us", href: "/about", description: "Our story, approach, and the people behind the work" },
+  { label: "Our Doctrine", href: "/doctrine", description: "The principles behind everything we build" },
+  { label: "Talent Network", href: "/talent-network", description: "Join our network of healthcare builders" },
+  { label: "Blog", href: "/blog", description: "Practical guides for healthcare operators" },
+  { label: "Press", href: "/press", description: "Announcements, media kit, and press contact" },
+];
 
 export const mainNav: NavItem[] = [
   { label: "Services", href: "/services" },
   { label: "Solutions", href: "/solutions" },
   { label: "Industries", href: "/industries" },
-  { label: "About", href: "/about" },
+  { label: "Company", children: companyNav },
   { label: "Contact", href: "/contact" },
 ];
 

@@ -79,3 +79,27 @@ export function faqSchema(faqs: { q: string; a: string }[]) {
     })),
   };
 }
+
+export function blogPostingSchema(post: {
+  slug: string;
+  title: string;
+  excerpt: string;
+  date: string;
+  author: string;
+}) {
+  const url = `${siteConfig.url}/blog/${post.slug}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": `${url}#article`,
+    headline: post.title,
+    description: post.excerpt,
+    datePublished: post.date,
+    dateModified: post.date,
+    url,
+    mainEntityOfPage: url,
+    image: `${siteConfig.url}/opengraph-image`,
+    author: { "@type": "Person", name: post.author },
+    publisher: { "@id": `${siteConfig.url}/#organization` },
+  };
+}

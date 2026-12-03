@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { AlertCircle, ArrowRight, CheckCircle2, ChevronDown, Loader2, ShieldAlert } from "lucide-react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { AlertCircle, ArrowRight, CheckCircle2, Loader2, ShieldAlert } from "lucide-react";
+import { Field, SelectField, inputBase, inputErr, inputOk } from "@/components/forms/fields";
 import { budgetRanges, organizationTypes, projectTypes, timelines } from "@/content/contact";
 import { siteConfig } from "@/content/site";
 import {
@@ -27,11 +28,6 @@ const initialValues: ContactInput = {
 };
 
 type Status = "idle" | "submitting" | "success" | "error";
-
-const inputBase =
-  "block w-full rounded-xl border bg-white px-3.5 text-[15px] text-ink shadow-[0_1px_2px_rgb(16_28_53/0.04)] transition-[border-color,box-shadow] placeholder:text-subtle focus:outline-none focus:ring-4";
-const inputOk = "border-line-strong hover:border-[#bcc6d6] focus:border-brand-600 focus:ring-brand-600/15";
-const inputErr = "border-red-400 focus:border-red-500 focus:ring-red-500/15";
 
 export function ContactForm() {
   const [values, setValues] = useState<ContactInput>(initialValues);
@@ -347,100 +343,5 @@ export function ContactForm() {
         {status === "submitting" ? "Sending your inquiry…" : ""}
       </p>
     </form>
-  );
-}
-
-function Field({
-  id,
-  label,
-  optional,
-  hint,
-  error,
-  children,
-}: {
-  id: string;
-  label: string;
-  optional?: boolean;
-  hint?: string;
-  error?: string;
-  children: ReactNode;
-}) {
-  return (
-    <div>
-      <label htmlFor={id} className="mb-1.5 flex items-baseline justify-between text-[14px] font-medium text-ink">
-        {label}
-        {optional && <span className="text-[12.5px] font-normal text-subtle">Optional</span>}
-      </label>
-      {children}
-      {hint && !error && (
-        <p id={`${id}-hint`} className="mt-1.5 text-[12.5px] text-subtle">
-          {hint}
-        </p>
-      )}
-      {hint && error && (
-        <p id={`${id}-hint`} className="sr-only">
-          {hint}
-        </p>
-      )}
-      {error && (
-        <p id={`${id}-error`} className="mt-1.5 flex items-center gap-1.5 text-[13px] text-red-700">
-          <AlertCircle aria-hidden className="size-3.5 shrink-0" />
-          {error}
-        </p>
-      )}
-    </div>
-  );
-}
-
-function SelectField({
-  id,
-  label,
-  options,
-  value,
-  error,
-  onChange,
-  onBlur,
-}: {
-  id: ContactField;
-  label: string;
-  options: readonly string[];
-  value: string;
-  error?: string;
-  onChange: (v: string) => void;
-  onBlur: () => void;
-}) {
-  return (
-    <Field id={id} label={label} error={error}>
-      <div className="relative">
-        <select
-          id={id}
-          name={id}
-          value={value}
-          onChange={(e) => onChange(e.target.value)}
-          onBlur={onBlur}
-          aria-invalid={!!error}
-          aria-describedby={error ? `${id}-error` : undefined}
-          className={cn(
-            inputBase,
-            "h-11 appearance-none pr-10",
-            value === "" && "text-subtle",
-            error ? inputErr : inputOk,
-          )}
-        >
-          <option value="" disabled>
-            Select…
-          </option>
-          {options.map((o) => (
-            <option key={o} value={o} className="text-ink">
-              {o}
-            </option>
-          ))}
-        </select>
-        <ChevronDown
-          aria-hidden
-          className="pointer-events-none absolute top-1/2 right-3.5 size-4 -translate-y-1/2 text-subtle"
-        />
-      </div>
-    </Field>
   );
 }

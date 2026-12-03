@@ -41,6 +41,11 @@ export default function PrivacyPage() {
         <li>Your organization type, project type, estimated budget, and preferred timeline</li>
         <li>Your project description and any other details you include</li>
       </ul>
+      <p>
+        When you apply to our Talent Network, we collect your name, email address, location, track, experience,
+        availability, any profile link you provide, and the description of your work. We use it only to evaluate
+        your application and match you with suitable projects.
+      </p>
       <h3>Information collected automatically</h3>
       <p>
         Like most websites, our hosting provider may automatically record technical information such as your IP
